@@ -8,21 +8,23 @@ Every change stops the simulation and reruns it from the same start layout at al
 Static site: plain HTML, CSS and JavaScript, no build step. d3 v7.9.0 loads from cdn.jsdelivr.net.
 
 ## Files
-- `index.html`: page and control panel markup
-- `css/style.css`: styles (light and dark)
-- `js/app.js`: network generator, controls, simulation
+- `public/index.html`: page and control panel markup
+- `public/css/style.css`: styles (light and dark)
+- `public/js/app.js`: network generator, controls, simulation
+- `wrangler.jsonc`: Cloudflare Workers config (serves `public/` as static assets)
 
 ## Run locally
 ```
-npx serve .        # or: python3 -m http.server
+npx serve public        # or: cd public && python3 -m http.server
 ```
 
-## Deploy on Cloudflare Pages
-Connect the repo, then use:
-- Framework preset: None
+## Deploy on Cloudflare
+Import the repo under Workers & Pages, then use:
 - Build command: (leave empty)
-- Build output directory: `/`
+- Deploy command: `npx wrangler deploy` (the default)
 
-Or upload directly: `npx wrangler pages deploy . --project-name force-vis-explorer`
+`wrangler.jsonc` tells Wrangler to serve the `public/` folder. The Worker name in the dashboard must match `name` in `wrangler.jsonc`.
+
+Or from your own machine: `npx wrangler deploy`
 
 © 2026 Peter Bak · [VisualAnalytics](https://visualanalytics.co.il)
